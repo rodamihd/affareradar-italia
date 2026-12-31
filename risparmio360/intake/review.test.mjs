@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewIntake} from './review.mjs';
+const now='2027-01-01T10:00:00Z';
+const base={sourceId:'pg',campaignId:'DEMO1',edition:'E1',category:'cashback',observedAt:now,expiresAt:'2027-01-03T00:00:00Z',sourceUrl:'https://www.pgperte.it/',market:'IT',evidenceRef:'DEMO-E',rightsRef:'DEMO-R',reviewerRef:'DEMO-H',reviewedAt:now,rightsExpiresAt:'2027-01-04T00:00:00Z',manualReviewAllowed:true,commercialReuseAllowed:true,priceCents:null,currency:null};
+const row=p=>reviewIntake([{...base,...p}],now).items[0];
+test('metadata accepted only for human review',()=>{let x=row({});assert.equal(x.decision,'HUMAN_REVIEW_REQUIRED');assert.equal(x.publishAllowed,false);assert.equal(x.rightsIndependentlyVerified,false);assert.equal(x.priceCents,null)});
+for(const [field,value,reason] of [['token','secret','SCHEMA'],['sourceId','missing','SOURCE_OR_CATEGORY'],['category','flyer','SOURCE_OR_CATEGORY'],['market','FR','SOURCE_OR_CATEGORY'],['sourceUrl','https://other.invalid','SOURCE_URL'],['sourceUrl','https://www.pgperte.it/?token=secret','SOURCE_URL'],['expiresAt',now,'FRESHNESS'],['observedAt','2026-12-29T10:00:00Z','FRESHNESS'],['observedAt','2027-01-02T10:00:00Z','FRESHNESS'],['manualReviewAllowed',false,'RIGHTS_EVIDENCE_REQUIRED'],['rightsExpiresAt',now,'RIGHTS_EVIDENCE_REQUIRED'],['reviewedAt','2026-12-31T10:00:00Z','RIGHTS_EVIDENCE_REQUIRED'],['rightsRef',null,'RIGHTS_EVIDENCE_REQUIRED'],['priceCents',100,'PRICE'],['currency','EUR','PRICE']])test(field,()=>assert.equal(row({[field]:value}).reason,reason));
+test('zero price not missing',()=>assert.equal(row({priceCents:0,currency:'EUR'}).priceCents,0));
+test('duplicate both held',()=>assert.ok(reviewIntake([base,base],now).items.every(x=>x.reason==='DUPLICATE')));
+test('no raw source or evidence in output',()=>assert.ok(!/pgperte.it|DEMO-E|DEMO-R|DEMO-H/.test(JSON.stringify(reviewIntake([base],now)))));
+test('invalid batch',()=>assert.throws(()=>reviewIntake([], '2027-02-31T10:00:00Z')));
