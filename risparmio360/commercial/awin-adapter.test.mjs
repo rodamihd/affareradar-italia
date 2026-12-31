@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {inspectFixture,requestPlan} from './awin-adapter.mjs';
+const now='2027-01-01T10:00:00Z';
+const o={promotionId:1,advertiser:{id:2,joined:true},type:'voucher',title:'Demo',terms:'Demo terms',startDate:'2026-12-31T00:00:00.000',endDate:'2027-01-02T00:00:00.000',regions:{all:false,list:[{countryCode:'IT'}]},voucher:{code:'DEMO'},url:'https://example.invalid/shop',urlTracking:'https://example.invalid/track'};
+const base={synthetic:true,status:200,complete:true,observedAt:now,offers:[o]};
+const run=p=>inspectFixture({...base,...p},now);
+const row=p=>run({offers:[{...o,...p}]}).items[0];
+test('valid fixture',()=>{let x=row({});assert.equal(x.decision,'SHADOW_REVIEW');assert.equal(x.priceCents,null);assert.equal(x.currency,null);assert.equal(x.publishAllowed,false)});
+test('read only plan',()=>{let p=requestPlan();assert.equal(p.executionAllowed,false);assert.equal(p.body.filters.membership,'joined');assert.deepEqual(p.body.filters.regionCodes,['IT']);assert.throws(()=>requestPlan(6));assert.throws(()=>requestPlan(1,201))});
+for(const [name,p,reason] of [['not joined',{advertiser:{id:2,joined:false}},'MEMBERSHIP'],['foreign',{regions:{all:false,list:[{countryCode:'FR'}]}},'REGION'],['bad date',{startDate:'2026-02-30T00:00:00.000'},'VALIDITY'],['expiry',{endDate:now},'VALIDITY'],['future',{startDate:'2027-01-02T00:00:00.000'},'VALIDITY'],['missing code',{voucher:{code:null}},'TYPE_OR_CODE'],['missing terms',{terms:''},'SCHEMA'],['real link',{urlTracking:'https://merchant.example/link'},'DEMO_LINK_ONLY']])test(name,()=>assert.equal(row(p).reason,reason));
+test('global promotion',()=>assert.equal(row({type:'promotion',regions:{all:true},voucher:null}).decision,'SHADOW_REVIEW'));
+test('duplicates held',()=>assert.ok(run({offers:[o,o]}).items.every(x=>x.reason==='DUPLICATE')));
+for(const [name,p,reason] of [['real',{synthetic:false},'ENVELOPE'],['429',{status:429},'ENVELOPE'],['partial',{complete:false},'ENVELOPE'],['stale',{observedAt:'2026-12-30T10:00:00Z'},'FRESHNESS'],['future observation',{observedAt:'2027-01-02T10:00:00Z'},'FRESHNESS']])test(name,()=>assert.equal(run(p).reason,reason));
+test('redacted output',()=>assert.ok(!JSON.stringify(run({})).includes('example.invalid')));

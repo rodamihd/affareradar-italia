@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {pilot} from './pilot.mjs';
+import {demoInput} from '../gateway.mjs';
+const now='2026-12-31T22:00:00Z';
+const offer={promotionId:1,advertiser:{id:2,joined:true},type:'voucher',title:'Demo',terms:'Demo terms',startDate:'2026-12-31T00:00:00.000',endDate:'2027-01-02T00:00:00.000',regions:{all:false,list:[{countryCode:'IT'}]},voucher:{code:'DEMO'},url:'https://example.invalid/shop',urlTracking:'https://example.invalid/track'};
+const fixture={synthetic:true,status:200,complete:true,observedAt:now,offers:[offer]};
+const run=(p={})=>pilot({now,readiness:demoInput('awin'),fixture,...p});
+test('valid fixture remains review only with unknown price and currency',()=>{let r=run();assert.equal(r.decision,'REVIEW_ONLY');assert.equal(r.items[0].priceCents,null);assert.equal(r.items[0].currency,null);assert.match(r.items[0].preview,/NON PUBBLICARE/);assert.equal(r.items[0].publishAllowed,false)});
+test('real readiness or wrong provider blocked',()=>{for(const readiness of [{...demoInput('awin'),synthetic:false},demoInput('tradedoubler'),null])assert.equal(run({readiness}).reason,'READINESS')});
+test('real fixture blocked',()=>assert.equal(run({fixture:{...fixture,synthetic:false}}).decision,'HOLD'));
+test('429 blocked',()=>assert.equal(run({fixture:{...fixture,status:429}}).decision,'HOLD'));
+test('duplicates have no preview',()=>assert.ok(run({fixture:{...fixture,offers:[offer,offer]}}).items.every(x=>x.decision==='HOLD'&&!x.preview)));
+test('stable campaign identity and new observation identity',()=>{const a=run().items[0],b=run({now:'2026-12-31T23:00:00Z',fixture:{...fixture,observedAt:'2026-12-31T23:00:00Z'}}).items[0];assert.equal(a.opportunityId,b.opportunityId);assert.notEqual(a.observationId,b.observationId)});
+test('no links or coupon code exported',()=>assert.ok(!/example\.invalid|\"DEMO\"/.test(JSON.stringify(run()))));
+test('no network',()=>{const old=globalThis.fetch;globalThis.fetch=()=>{throw Error('network forbidden')};try{assert.equal(run().networkCalls,0)}finally{globalThis.fetch=old}});
