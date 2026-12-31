@@ -1,0 +1,277 @@
+{
+  "version": "1.0",
+  "mode": "SHADOW",
+  "sources": [
+    {
+      "id": "pg",
+      "name": "P&G Per Te",
+      "url": "https://www.pgperte.it/",
+      "kind": "promoter",
+      "categories": [
+        "cashback",
+        "contest"
+      ],
+      "evidence_url": "https://www.pgperte.it/Offerte-per-te/faq",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "pg_coupon",
+      "name": "P&G Digital Coupon",
+      "url": "https://www.pgperte.it/digital-coupon",
+      "kind": "promoter",
+      "categories": [
+        "coupon"
+      ],
+      "evidence_url": "https://www.pgperte.it/digital-coupon",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "insiders",
+      "name": "The Insiders",
+      "url": "https://www.theinsidersnet.com/it-it/",
+      "kind": "campaign_platform",
+      "categories": [
+        "tester"
+      ],
+      "evidence_url": "https://www.theinsidersnet.com/it-it/info/detail/",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "trnd",
+      "name": "trnd",
+      "url": "https://www.trnd.com/it/progetti",
+      "kind": "campaign_platform",
+      "categories": [
+        "tester"
+      ],
+      "evidence_url": "https://www.trnd.com/it/su-trnd/info/faq",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "sconty",
+      "name": "Sconty",
+      "url": "https://www.sconty.it/come-funziona-sconty",
+      "kind": "campaign_platform",
+      "categories": [
+        "coupon",
+        "cashback"
+      ],
+      "evidence_url": "https://www.sconty.it/come-funziona-sconty",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "savi",
+      "name": "savi Italia",
+      "url": "https://saviitalia.it/benvenuto-in-savi/",
+      "kind": "commercial_partner",
+      "categories": [
+        "coupon",
+        "cashback"
+      ],
+      "evidence_url": "https://saviitalia.it/benvenuto-in-savi/",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "awin",
+      "name": "Awin",
+      "url": "https://www.awin.com/it/pricing/affiliate-partners",
+      "kind": "affiliate_network",
+      "categories": [
+        "coupon",
+        "affiliate"
+      ],
+      "evidence_url": "https://www.awin.com/it/faq",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": true,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "HOLD_ACCESS",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "tradetracker",
+      "name": "TradeTracker",
+      "url": "https://tradetracker.com/it/publishers/",
+      "kind": "affiliate_network",
+      "categories": [
+        "coupon",
+        "affiliate"
+      ],
+      "evidence_url": "https://tradetracker.com/it/knowledge-centre/gdpr/",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": true,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "HOLD_ACCESS",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "tradedoubler",
+      "name": "Tradedoubler",
+      "url": "https://dev.tradedoubler.com/products/publisher/",
+      "kind": "affiliate_network",
+      "categories": [
+        "product",
+        "affiliate"
+      ],
+      "evidence_url": "https://dev.tradedoubler.com/products/publisher/",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": true,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "HOLD_ACCESS",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "scontomaggio",
+      "name": "ScontOmaggio",
+      "url": "https://www.scontomaggio.com/diventa-tester/",
+      "kind": "editorial",
+      "categories": [
+        "tester",
+        "freebie",
+        "cashback"
+      ],
+      "evidence_url": "https://www.scontomaggio.com/diventa-tester/",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "UNREACHABLE_VIA_WEB_TOOL"
+    },
+    {
+      "id": "supercampione",
+      "name": "SuperCampione",
+      "url": "https://www.supercampione.it/diventa-tester",
+      "kind": "editorial",
+      "categories": [
+        "tester",
+        "freebie"
+      ],
+      "evidence_url": "https://www.supercampione.it/diventa-tester",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "viveregratis",
+      "name": "VivereGratis",
+      "url": "https://www.viveregratis.it/gratis/olay-regenerist-spf-30-candidati-come-tester-trnd-e-ricevi-2-creme-giorno-gratis",
+      "kind": "editorial",
+      "categories": [
+        "tester",
+        "freebie"
+      ],
+      "evidence_url": "https://www.viveregratis.it/gratis/olay-regenerist-spf-30-candidati-come-tester-trnd-e-ricevi-2-creme-giorno-gratis",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "NOT_CHECKED"
+    },
+    {
+      "id": "campioni",
+      "name": "Campioni Omaggio Gratuiti",
+      "url": "https://www.campioniomaggiogratuiti.it/testare-prodotti/",
+      "kind": "editorial",
+      "categories": [
+        "tester",
+        "freebie"
+      ],
+      "evidence_url": "https://www.campioniomaggiogratuiti.it/testare-prodotti/",
+      "observed_date": "2026-12-31",
+      "public_information_observed": true,
+      "automation_rights": "UNVERIFIED",
+      "commercial_reuse_rights": "UNVERIFIED",
+      "api_documented": false,
+      "api_access": "NOT_TESTED",
+      "automatic_fetch_enabled": false,
+      "automatic_publish_enabled": false,
+      "route": "MANUAL_DISCOVERY_ONLY",
+      "rss_status": "NOT_CHECKED"
+    }
+  ]
+}

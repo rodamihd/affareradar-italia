@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewBatch} from './engine.mjs';
+const now='2026-12-31T22:00:00Z';
+const base={provider:'awin',id:'1',merchantId:'m1',title:'Demo',market:'IT',currency:'EUR',type:'coupon',code:'DEMO',joined:true,rightsReviewed:true,rightsEvidence:'synthetic',termsUrl:'https://example.invalid/terms',affiliateUrl:'https://example.invalid/link',observedAt:now,startsAt:'2026-12-30T00:00:00Z',expiresAt:'2027-01-05T00:00:00Z',synthetic:true};
+const run=(r)=>reviewBatch([r],{now})[0];
+for(const provider of ['awin','tradedoubler','tradetracker'])test(provider,()=>{assert.equal(run({...base,provider}).decision,'SHADOW_REVIEW');assert.equal(run({...base,provider}).publishAllowed,false)});
+for(const [field,value,issue] of [['joined',false,'merchant_not_approved'],['rightsReviewed',false,'rights_review'],['market','FR','market'],['currency','USD','market'],['expiresAt',now,'validity'],['startsAt','2027-01-01T00:00:00Z','validity'],['observedAt','2026-12-29T22:00:00Z','observation'],['observedAt','2027-01-01T00:00:00Z','observation'],['affiliateUrl','http://example.invalid','url'],['affiliateUrl','https://example.invalid/?token=demo','url'],['code','','coupon_code'],['priceCents',-1,'price'],['synthetic',false,'real_data_not_enabled']])test(issue+field+value,()=>{const out=run({...base,[field]:value});assert.equal(out.decision,'HOLD');assert.ok(out.issues.includes(issue));assert.equal(out.publishAllowed,false)});
+test('duplicate',()=>assert.deepEqual(reviewBatch([base,base],{now}).map(x=>x.decision),['SHADOW_REVIEW','HOLD']));
+test('bad time',()=>assert.throws(()=>reviewBatch([],{now:'bad'})));
+test('malformed row',()=>assert.equal(run(null).decision,'HOLD'));
+test('no links or credentials in output',()=>assert.ok(!JSON.stringify(run(base)).includes('example.invalid')));

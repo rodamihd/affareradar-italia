@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {runLab} from './adapter.mjs';
+const now='2026-12-31T22:00:00Z';
+const row={id:'demo1',merchantId:'demo-merchant',title:'Demo coupon',type:'coupon',code:'DEMO',startsAt:'2026-12-30T00:00:00Z',expiresAt:'2027-01-03T00:00:00Z',observedAt:now,market:'IT',currency:'EUR'};
+const base={schema:'lab-fixture-v1',synthetic:true,provider:'awin',status:200,complete:true,records:[row]};
+for(const provider of ['awin','tradedoubler','tradetracker'])test(provider,()=>{const r=runLab({...base,provider},now);assert.equal(r.summary.review,1);assert.equal(r.events[0].event,'lab_review_candidate');assert.equal(r.publishAllowed,false)});
+for(const [field,value,reason] of [['synthetic',false,'ENVELOPE'],['provider','unknown','ENVELOPE'],['schema','live','ENVELOPE'],['status',401,'TRANSPORT_STATUS'],['status',429,'TRANSPORT_STATUS'],['status',503,'TRANSPORT_STATUS'],['complete',false,'INCOMPLETE_OR_LIMIT'],['records',Array(101).fill(row),'INCOMPLETE_OR_LIMIT'],['records',[{...row,token:'fake'}],'RECORD_SCHEMA'],['records',[{...row,affiliateUrl:'https://example.com'}],'RECORD_SCHEMA'],['records',[null],'RECORD_SCHEMA']])test(field+JSON.stringify(value).slice(0,20),()=>{const r=runLab({...base,[field]:value},now);assert.equal(r.reason,reason);assert.deepEqual(r.events,[])});
+test('expiry',()=>assert.equal(runLab({...base,records:[{...row,expiresAt:now}]},now).summary.hold,1));
+test('duplicate',()=>assert.equal(runLab({...base,records:[row,row]},now).summary.hold,2));
+test('clock',()=>assert.equal(runLab(base,'bad').reason,'CLOCK'));
+test('determinism',()=>assert.deepEqual(runLab(base,now),runLab(base,now)));
+test('no links or title in output',()=>{const s=JSON.stringify(runLab(base,now));assert.ok(!s.includes('https:'));assert.ok(!s.includes(row.title));assert.ok(!s.includes('"event":"published"'))});
+test('no fetch',()=>{const previous=globalThis.fetch;globalThis.fetch=()=>{throw Error('network prohibited')};try{assert.equal(runLab(base,now).networkCalls,0)}finally{globalThis.fetch=previous}});
