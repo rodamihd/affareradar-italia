@@ -46,5 +46,8 @@
       "path": "/api/daily-top5",
       "schedule": "0 21 * * *"
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }
